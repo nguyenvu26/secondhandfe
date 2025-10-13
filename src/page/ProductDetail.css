@@ -1,13 +1,13 @@
 .detail-wrapper {
   font-family: "Segoe UI", sans-serif;
-  background: #f9f9f9;
-  padding: 50px 100px;
+  background: linear-gradient(135deg, #f8f4ff 0%, #ffffff 100%);
+  padding: 40px 80px;
 }
 
 .detail-container {
   display: flex;
   justify-content: space-between;
-  gap: 50px;
+  gap: 40px;
   align-items: flex-start;
 }
 
@@ -40,21 +40,21 @@
 }
 
 .thumb.active {
-  border-color: #ff5722;
+  border-color: #e0aaff;
 }
 
 /* ==== THÔNG TIN ==== */
 .detail-right {
   flex: 1;
   background: #fff;
-  border-radius: 15px;
+  border-radius: 20px;
   padding: 25px 35px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 12px rgba(224, 170, 255, 0.1);
 }
 
 .category {
-  background: #00c49a;
-  color: white;
+  background: #e0aaff;
+  color: #4a5568;
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 13px;
@@ -66,7 +66,7 @@
 }
 
 .price-box {
-  background: #fff3f0;
+  background: #f8f4ff;
   padding: 15px;
   border-radius: 10px;
   text-align: center;
@@ -74,7 +74,7 @@
 }
 
 .price {
-  color: #e64a19;
+  color: #b794f6;
   font-size: 24px;
   font-weight: 700;
 }
@@ -87,34 +87,39 @@
 
 .buy-btn {
   flex: 1;
-  background: #ff6f00;
+  background: #b794f6;
   color: white;
   padding: 12px;
   border-radius: 8px;
   border: none;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.2s;
+  transition: 0.3s ease;
 }
 
 .buy-btn:hover {
-  background: #e55a00;
+  background: #9f7aea;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(183, 148, 246, 0.3);
 }
 
 .contact-btn {
   flex: 1;
-  background: #00bfa5;
-  color: white;
+  background: transparent;
+  color: #4a5568;
   padding: 12px;
   border-radius: 8px;
-  border: none;
+  border: 2px solid #e0aaff;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.2s;
+  transition: 0.3s ease;
 }
 
 .contact-btn:hover {
-  background: #00997e;
+  background: #f8f4ff;
+  border-color: #b794f6;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(224, 170, 255, 0.2);
 }
 
 /* ==== THÔNG SỐ ==== */
@@ -123,7 +128,7 @@
   margin-top: 60px;
   padding: 30px;
   border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 12px rgba(224, 170, 255, 0.08);
 }
 
 .spec-section h3 {
@@ -136,14 +141,14 @@
 }
 
 .spec-table td {
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #e2e8f0;
   padding: 12px 15px;
 }
 
 .spec-table td:first-child {
   width: 35%;
   font-weight: 600;
-  color: #555;
+  color: #4a5568;
 }
 
 /* ==== REVIEW ==== */
@@ -152,11 +157,11 @@
   margin-top: 60px;
   padding: 30px;
   border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 12px rgba(224, 170, 255, 0.08);
 }
 
 .review-form {
-  background: #fafafa;
+  background: #f8f4ff;
   padding: 20px;
   border-radius: 10px;
   margin-bottom: 25px;
@@ -177,7 +182,7 @@
 }
 
 .submit-btn {
-  background: #ff6f00;
+  background: #b794f6;
   color: white;
   padding: 10px;
   border: none;
@@ -185,17 +190,27 @@
   cursor: pointer;
   width: 100%;
   font-weight: bold;
+  transition: 0.3s ease;
 }
 
-.submit-btn:hover {
-  background: #e55a00;
+.submit-btn:hover:not(:disabled) {
+  background: #9f7aea;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(183, 148, 246, 0.3);
+}
+
+.submit-btn:disabled {
+  background: #e2e8f0;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 /* ==== REVIEW CARD ==== */
 .review-card {
   display: flex;
   gap: 15px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #e2e8f0;
   padding: 15px 0;
   align-items: flex-start;
 }
@@ -204,8 +219,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #ffe0cc;
-  color: #ff6f00;
+  background: #e0aaff;
+  color: #ffffff;
   font-weight: bold;
   font-size: 18px;
   display: flex;
@@ -225,7 +240,7 @@
 }
 
 .review-stars {
-  color: #ffb300;
+  color: #b794f6;
   font-size: 15px;
   margin: 5px 0;
 }
