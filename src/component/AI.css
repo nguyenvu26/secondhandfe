@@ -1,0 +1,218 @@
+/* ===================== Nút AI tròn nổi ===================== */
+.ai-button {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(135deg, #007bff, #6610f2);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s ease;
+}
+.ai-button:hover {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, #6610f2, #007bff);
+}
+
+/* ===================== Hộp AI chính ===================== */
+.ai-box {
+  position: fixed;
+  bottom: 90px;
+  right: 25px;
+  width: 360px;
+  background: #fff;
+  color: #222;
+  border-radius: 15px;
+  overflow: hidden;
+  animation: fadeInUp 0.3s ease forwards;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.ai-header {
+  background: #4c2fa1;
+  color: white;
+  padding: 12px;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 1px solid #3a2a5d;
+  font-size: 15px;
+}
+
+/* ===================== Menu chức năng ===================== */
+.ai-body {
+  padding: 15px;
+  font-size: 14px;
+  text-align: center;
+}
+.ai-btn {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+  margin-top: 10px;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.ai-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+.ai-btn.purple {
+  background: linear-gradient(135deg, #7b2ff7, #f107a3);
+}
+.ai-btn.red {
+  background: linear-gradient(135deg, #f85032, #e73827);
+}
+.ai-btn.green {
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+}
+.ai-btn.small {
+  background: linear-gradient(135deg, #777, #aaa);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  width: auto;
+}
+
+/* ===================== Modal So sánh sản phẩm ===================== */
+.compare-modal {
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #fff;
+  padding: 16px;
+  border-radius: 16px;
+}
+.ai-select {
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  background: #fafafa;
+  transition: border 0.2s ease;
+}
+.ai-select:focus {
+  border-color: #6a1b9a;
+}
+
+/* ===================== Grid Sản phẩm ===================== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.product-card {
+  position: relative;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fafafa;
+}
+.product-card img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.product-card.selected {
+  border-color: #6a1b9a;
+  background: #f3e5f5;
+}
+.product-card.selected::after {
+  content: "✔";
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-size: 16px;
+  color: #6a1b9a;
+  font-weight: bold;
+}
+.product-title {
+  font-weight: 600;
+  margin-top: 6px;
+  color: #333;
+  font-size: 14px;
+}
+
+/* ===================== Kết quả AI ===================== */
+.compare-result {
+  margin-top: 15px;
+  background: #222;
+  color: #f8f8f8;
+  padding: 12px;
+  border-radius: 10px;
+  font-family: "Consolas", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  max-height: 350px;
+  overflow-y: auto;
+}
+.compare-result h5 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #ffcc00;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* bảng markdown */
+.compare-result table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0;
+}
+.compare-result th,
+.compare-result td {
+  border: 1px solid #555;
+  padding: 6px 10px;
+  text-align: left;
+}
+.compare-result th {
+  background: #333;
+  font-weight: bold;
+}
+
+/* danh sách markdown */
+.compare-result ul,
+.compare-result ol {
+  margin: 6px 0 6px 20px;
+}
+.compare-result li {
+  margin-bottom: 4px;
+}
+
+/* ===================== Animation ===================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

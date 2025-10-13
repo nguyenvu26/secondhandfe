@@ -1,0 +1,236 @@
+.detail-wrapper {
+  font-family: "Segoe UI", sans-serif;
+  background: #f9f9f9;
+  padding: 50px 100px;
+}
+
+.detail-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  align-items: flex-start;
+}
+
+/* ==== ẢNH ==== */
+.detail-left {
+  flex: 1.2;
+}
+
+.main-image {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.thumbnail-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.thumb.active {
+  border-color: #ff5722;
+}
+
+/* ==== THÔNG TIN ==== */
+.detail-right {
+  flex: 1;
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px 35px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.category {
+  background: #00c49a;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.seller {
+  color: #444;
+  margin-top: 10px;
+}
+
+.price-box {
+  background: #fff3f0;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.price {
+  color: #e64a19;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.buy-btn {
+  flex: 1;
+  background: #ff6f00;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.buy-btn:hover {
+  background: #e55a00;
+}
+
+.contact-btn {
+  flex: 1;
+  background: #00bfa5;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.contact-btn:hover {
+  background: #00997e;
+}
+
+/* ==== THÔNG SỐ ==== */
+.spec-section {
+  background: white;
+  margin-top: 60px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.spec-section h3 {
+  margin-bottom: 15px;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.spec-table td {
+  border-bottom: 1px solid #eee;
+  padding: 12px 15px;
+}
+
+.spec-table td:first-child {
+  width: 35%;
+  font-weight: 600;
+  color: #555;
+}
+
+/* ==== REVIEW ==== */
+.review-section {
+  background: white;
+  margin-top: 60px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.review-form {
+  background: #fafafa;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.review-form h4 {
+  margin-bottom: 10px;
+}
+
+.review-form input,
+.review-form textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #f4f4f4;
+  margin-bottom: 10px;
+}
+
+.submit-btn {
+  background: #ff6f00;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+}
+
+.submit-btn:hover {
+  background: #e55a00;
+}
+
+/* ==== REVIEW CARD ==== */
+.review-card {
+  display: flex;
+  gap: 15px;
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+  align-items: flex-start;
+}
+
+.review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffe0cc;
+  color: #ff6f00;
+  font-weight: bold;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-content {
+  flex: 1;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #777;
+}
+
+.review-stars {
+  color: #ffb300;
+  font-size: 15px;
+  margin: 5px 0;
+}
+
+/* ==== TRỐNG DƯỚI ==== */
+.page-bottom-space {
+  height: 200px;
+}
