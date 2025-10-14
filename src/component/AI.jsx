@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { FaRobot, FaTimes, FaPaperPlane } from "react-icons/fa";
+import React, { useState, useEffect, useRef } from "react";
+import { FaRobot, FaTimes, FaPaperPlane, FaArrowLeft, FaUser, FaCopy, FaRedo, FaBalanceScale, FaChartLine, FaCheckCircle, FaSearch, FaFilter } from "react-icons/fa";
 import "./AI.css";
 
 function AIAssistant() {
@@ -10,6 +10,8 @@ function AIAssistant() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const messagesEndRef = useRef(null);
+  const chatContainerRef = useRef(null);
 
   // Dữ liệu chung
   const [categories, setCategories] = useState([]);
@@ -152,10 +154,24 @@ function AIAssistant() {
   const handleSend = async () => {
     if (!input.trim()) return;
 
-    const newMsg = { role: "user", text: input };
+    const timestamp = new Date().toLocaleTimeString('vi-VN', {
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+    const newMsg = {
+      role: "user",
+      text: input,
+      timestamp,
+      status: 'sent'
+    };
     setMessages((prev) => [...prev, newMsg]);
     setInput("");
     setLoading(true);
+
+    // Auto-scroll to bottom
+    setTimeout(() => {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
 
     try {
       const res = await fetch("http://103.200.20.149:5000/api/Ai/ask", {
@@ -168,30 +184,82 @@ function AIAssistant() {
       const aiReply =
         data?.candidates?.[0]?.content?.parts?.[0]?.text ||
         "Xin lỗi, tôi không thể xử lý yêu cầu này.";
-      setMessages((prev) => [...prev, { role: "ai", text: aiReply }]);
+
+      const aiTimestamp = new Date().toLocaleTimeString('vi-VN', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      setMessages((prev) => [...prev, {
+        role: "ai",
+        text: aiReply,
+        timestamp: aiTimestamp,
+        status: 'received'
+      }]);
+
+      // Auto-scroll after AI response
+      setTimeout(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      }, 100);
     } catch {
+      const errorTimestamp = new Date().toLocaleTimeString('vi-VN', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
       setMessages((prev) => [
         ...prev,
-        { role: "ai", text: "Lỗi khi gọi API, vui lòng thử lại sau." },
+        {
+          role: "ai",
+          text: "Lỗi khi gọi API, vui lòng thử lại sau.",
+          timestamp: errorTimestamp,
+          status: 'error'
+        },
       ]);
+      setTimeout(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      }, 100);
     } finally {
       setLoading(false);
     }
   };
 
+  // Copy message to clipboard
+  const copyMessage = (text) => {
+    navigator.clipboard.writeText(text);
+    // Could add toast notification here
+  };
+
+  // Retry failed message
+  const retryMessage = (index) => {
+    const messageToRetry = messages[index];
+    if (messageToRetry.role === 'user') {
+      setInput(messageToRetry.text);
+    }
+  };
+
+  // Clear chat
+  const clearChat = () => {
+    setMessages([]);
+  };
+
   return (
     <>
       {/* 🔘 Nút tròn */}
-      <div className="ai-button" onClick={() => setIsOpen(!isOpen)}>
-        {isOpen ? <FaTimes size={20} /> : <FaRobot size={24} />}
-      </div>
+      <button
+        className="ai-button"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-label={isOpen ? "Đóng trợ lý AI" : "Mở trợ lý AI"}
+        type="button"
+      >
+        {isOpen ? <FaTimes size={20} aria-hidden="true" /> : <FaRobot size={24} aria-hidden="true" />}
+      </button>
 
       {/* 💬 Hộp AI */}
       {isOpen && (
-        <div className="ai-box shadow-lg">
-          <div className="ai-header">
-            <FaRobot className="me-2" /> Trợ lý AI - Recloop Mart
-          </div>
+        <div className="ai-box shadow-lg" role="dialog" aria-modal="true" aria-labelledby="ai-header">
+          <header id="ai-header" className="ai-header">
+            <FaRobot className="me-2" aria-hidden="true" /> Trợ lý AI - Recloop Mart
+          </header>
 
           {/* Menu chính */}
           {!isChatting && !isComparing && !isAnalyzing ? (
@@ -200,18 +268,24 @@ function AIAssistant() {
               <button
                 className="ai-btn purple"
                 onClick={() => setIsComparing(true)}
+                type="button"
+                aria-label="Mở chế độ so sánh sản phẩm"
               >
                 🔍 So Sánh Sản Phẩm
               </button>
               <button
                 className="ai-btn red"
                 onClick={() => setIsAnalyzing(true)}
+                type="button"
+                aria-label="Mở chế độ phân tích sản phẩm"
               >
                 🧠 Phân Tích Sản Phẩm
               </button>
               <button
                 className="ai-btn green"
                 onClick={() => setIsChatting(true)}
+                type="button"
+                aria-label="Mở chế độ chat với AI"
               >
                 💬 Chat Với AI
               </button>
@@ -219,158 +293,449 @@ function AIAssistant() {
           ) : isChatting ? (
             // 💬 Chat box
             <div className="ai-chat">
-              <div className="chat-messages">
+              {/* Chat Header with Back Button */}
+              <div className="chat-header">
+                <button
+                  className="chat-back-btn"
+                  onClick={() => setIsChatting(false)}
+                  type="button"
+                  aria-label="Quay lại menu chính"
+                >
+                  <FaArrowLeft aria-hidden="true" />
+                  <span>Quay lại</span>
+                </button>
+                <div className="chat-title">
+                  <FaRobot aria-hidden="true" />
+                  <span>Chat với AI</span>
+                </div>
+                {messages.length > 0 && (
+                  <button
+                    className="chat-clear-btn"
+                    onClick={clearChat}
+                    type="button"
+                    aria-label="Xóa lịch sử trò chuyện"
+                    title="Xóa tất cả tin nhắn"
+                  >
+                    🗑️
+                  </button>
+                )}
+              </div>
+
+              <div className="chat-messages" ref={chatContainerRef}>
+                {messages.length === 0 && !loading && (
+                  <div className="chat-welcome">
+                    <FaRobot size={48} />
+                    <h3>Xin chào! Tôi có thể giúp gì cho bạn?</h3>
+                    <p>Hỏi tôi về sản phẩm, giá cả, hoặc bất kỳ điều gì liên quan đến Recloop Mart.</p>
+                  </div>
+                )}
+
                 {messages.map((msg, i) => (
                   <div
                     key={i}
-                    className={`chat-bubble ${
-                      msg.role === "user" ? "user" : "ai"
-                    }`}
+                    className={`chat-message-wrapper ${msg.role}`}
                   >
-                    {msg.text}
+                    <div className={`chat-message ${msg.role}`}>
+                      <div className="message-avatar">
+                        {msg.role === "user" ? (
+                          <FaUser aria-hidden="true" />
+                        ) : (
+                          <FaRobot aria-hidden="true" />
+                        )}
+                      </div>
+                      <div className="message-content">
+                        <div className="message-text">{msg.text}</div>
+                        <div className="message-meta">
+                          <span className="message-time">{msg.timestamp}</span>
+                          <div className="message-actions">
+                            <button
+                              onClick={() => copyMessage(msg.text)}
+                              className="message-action-btn"
+                              aria-label="Sao chép tin nhắn"
+                              title="Sao chép"
+                            >
+                              <FaCopy size={12} />
+                            </button>
+                            {msg.role === 'user' && (
+                              <button
+                                onClick={() => retryMessage(i)}
+                                className="message-action-btn"
+                                aria-label="Gửi lại tin nhắn"
+                                title="Gửi lại"
+                              >
+                                <FaRedo size={12} />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 ))}
-                {loading && <div className="typing">AI đang trả lời...</div>}
+
+                {loading && (
+                  <div className="chat-message-wrapper ai">
+                    <div className="chat-message ai">
+                      <div className="message-avatar">
+                        <FaRobot aria-hidden="true" />
+                      </div>
+                      <div className="message-content">
+                        <div className="typing-indicator">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                          <div className="typing-text">AI đang trả lời...</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div ref={messagesEndRef} />
               </div>
 
               <div className="chat-input">
-                <input
-                  type="text"
+                <textarea
                   placeholder="Nhập tin nhắn..."
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleSend()}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      handleSend();
+                    }
+                  }}
+                  aria-label="Nhập tin nhắn cho AI"
+                  disabled={loading}
+                  rows={1}
+                  style={{ minHeight: '44px', maxHeight: '120px' }}
                 />
-                <button onClick={handleSend} disabled={loading}>
-                  <FaPaperPlane />
+                <button
+                  onClick={handleSend}
+                  disabled={loading || !input.trim()}
+                  type="button"
+                  aria-label={loading ? "Đang gửi tin nhắn" : "Gửi tin nhắn"}
+                  className={input.trim() ? 'active' : ''}
+                >
+                  <FaPaperPlane aria-hidden="true" />
                 </button>
               </div>
             </div>
           ) : isComparing ? (
             // 🔍 Modal So sánh
-            <div className="compare-modal">
-              <h4>🔍 So sánh sản phẩm cùng danh mục</h4>
-              <button
-                className="ai-btn small"
-                onClick={() => {
-                  setIsComparing(false);
-                  setSelectedProducts([]);
-                  setCompareResult("");
-                }}
-              >
-                ← Quay lại
-              </button>
+            <div className="ai-section">
+              {/* Header with Back Button */}
+              <div className="section-header">
+                <button
+                  className="section-back-btn"
+                  onClick={() => {
+                    setIsComparing(false);
+                    setSelectedProducts([]);
+                    setCompareResult("");
+                  }}
+                  type="button"
+                  aria-label="Quay lại menu chính"
+                >
+                  <FaArrowLeft aria-hidden="true" />
+                  <span>Quay lại</span>
+                </button>
+                <div className="section-title">
+                  <FaBalanceScale aria-hidden="true" />
+                  <span>So sánh sản phẩm</span>
+                </div>
+              </div>
 
-              <select
-                className="ai-select"
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-              >
-                <option value="">-- Chọn danh mục --</option>
-                {categories.map((c) => (
-                  <option key={c.id} value={c.name}>
-                    {c.name} ({c.productCount})
-                  </option>
-                ))}
-              </select>
+              {/* Selection Progress */}
+              <div className="selection-progress">
+                <div className="progress-bar">
+                  <div
+                    className="progress-fill"
+                    style={{ width: `${(selectedProducts.length / 2) * 100}%` }}
+                  ></div>
+                </div>
+                <div className="progress-text">
+                  <FaCheckCircle aria-hidden="true" />
+                  <span>{selectedProducts.length}/2 sản phẩm đã chọn</span>
+                </div>
+              </div>
 
-              {selectedCategory && (
-                <div className="product-grid">
-                  {filteredProducts.map((p) => (
-                    <div
-                      key={p.id}
-                      className={`product-card ${
-                        selectedProducts.find((sp) => sp.id === p.id)
-                          ? "selected"
-                          : ""
-                      }`}
-                      onClick={() => toggleProductSelect(p, "compare")}
-                    >
-                      <img src={p.imageUrls?.[0]} alt={p.title} />
-                      <p className="product-title">{p.title}</p>
-                      <small>{p.price.toLocaleString()} VND</small>
-                    </div>
+              {/* Category Selection */}
+              <div className="category-section">
+                <label className="section-label">
+                  <FaFilter aria-hidden="true" />
+                  Chọn danh mục sản phẩm
+                </label>
+                <select
+                  className="ai-select enhanced"
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  aria-label="Chọn danh mục sản phẩm để so sánh"
+                >
+                  <option value="">-- Chọn danh mục --</option>
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.name}>
+                      {c.name} ({c.productCount} sản phẩm)
+                    </option>
                   ))}
+                </select>
+              </div>
+
+              {/* Product Selection */}
+              {selectedCategory && (
+                <div className="product-selection">
+                  <label className="section-label">
+                    <FaSearch aria-hidden="true" />
+                    Chọn 2 sản phẩm để so sánh
+                  </label>
+                  {filteredProducts.length > 0 ? (
+                    <div className="product-grid enhanced">
+                      {filteredProducts.map((p) => (
+                        <div
+                          key={p.id}
+                          className={`product-card enhanced ${
+                            selectedProducts.find((sp) => sp.id === p.id)
+                              ? "selected"
+                              : ""
+                          }`}
+                          onClick={() => toggleProductSelect(p, "compare")}
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`Chọn sản phẩm ${p.title} để so sánh, giá ${p.price.toLocaleString()} VND`}
+                          aria-pressed={selectedProducts.find((sp) => sp.id === p.id) ? true : false}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              toggleProductSelect(p, "compare");
+                            }
+                          }}
+                        >
+                          <div className="product-image">
+                            <img src={p.imageUrls?.[0]} alt={p.title} />
+                            {selectedProducts.find((sp) => sp.id === p.id) && (
+                              <div className="selection-indicator">
+                                <FaCheckCircle aria-hidden="true" />
+                              </div>
+                            )}
+                          </div>
+                          <div className="product-info">
+                            <h4 className="product-title">{p.title}</h4>
+                            <div className="product-price">{p.price.toLocaleString()} VND</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="empty-state">
+                      <FaSearch size={48} />
+                      <h3>Không có sản phẩm</h3>
+                      <p>Danh mục này chưa có sản phẩm nào để so sánh.</p>
+                    </div>
+                  )}
                 </div>
               )}
 
-              <button
-                className="ai-btn purple mt-3"
-                onClick={handleCompare}
-                disabled={loading}
-              >
-                So Sánh Ngay
-              </button>
+              {/* Action Button */}
+              <div className="action-section">
+                <button
+                  className="ai-btn primary large"
+                  onClick={handleCompare}
+                  disabled={loading || selectedProducts.length !== 2}
+                  type="button"
+                  aria-label={loading ? "Đang xử lý so sánh" : "Bắt đầu so sánh sản phẩm đã chọn"}
+                >
+                  <FaBalanceScale aria-hidden="true" />
+                  {loading ? "Đang phân tích..." : "So sánh ngay"}
+                </button>
+              </div>
 
-              {loading && <p>Đang xử lý so sánh AI...</p>}
+              {/* Loading State */}
+              {loading && (
+                <div className="loading-state">
+                  <div className="loading-spinner"></div>
+                  <p>AI đang phân tích và so sánh sản phẩm...</p>
+                  <div className="loading-progress">
+                    <div className="progress-fill animate"></div>
+                  </div>
+                </div>
+              )}
+
+              {/* Results */}
               {compareResult && (
-                <div className="compare-result">
-                  <h5>Kết quả AI:</h5>
-                  <div className="compare-text">{compareResult}</div>
+                <div className="results-section">
+                  <div className="results-header">
+                    <FaChartLine aria-hidden="true" />
+                    <h3>Kết quả so sánh AI</h3>
+                    <button
+                      className="copy-result-btn"
+                      onClick={() => navigator.clipboard.writeText(compareResult)}
+                      aria-label="Sao chép kết quả"
+                      title="Sao chép"
+                    >
+                      <FaCopy aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div className="compare-result enhanced">
+                    <div className="result-content">{compareResult}</div>
+                  </div>
                 </div>
               )}
             </div>
           ) : (
             // 🧠 Modal Phân tích
-            <div className="compare-modal">
-              <h4>🧠 Phân Tích Sản Phẩm Bằng AI</h4>
-              <button
-                className="ai-btn small"
-                onClick={() => {
-                  setIsAnalyzing(false);
-                  setSelectedProducts([]);
-                  setAnalyzeResult("");
-                }}
-              >
-                ← Quay lại
-              </button>
+            <div className="ai-section">
+              {/* Header with Back Button */}
+              <div className="section-header">
+                <button
+                  className="section-back-btn"
+                  onClick={() => {
+                    setIsAnalyzing(false);
+                    setSelectedProducts([]);
+                    setAnalyzeResult("");
+                  }}
+                  type="button"
+                  aria-label="Quay lại menu chính"
+                >
+                  <FaArrowLeft aria-hidden="true" />
+                  <span>Quay lại</span>
+                </button>
+                <div className="section-title">
+                  <FaChartLine aria-hidden="true" />
+                  <span>Phân tích sản phẩm</span>
+                </div>
+              </div>
 
-              <select
-                className="ai-select"
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-              >
-                <option value="">-- Chọn danh mục --</option>
-                {categories.map((c) => (
-                  <option key={c.id} value={c.name}>
-                    {c.name} ({c.productCount})
-                  </option>
-                ))}
-              </select>
+              {/* Selection Progress */}
+              <div className="selection-progress">
+                <div className="progress-bar">
+                  <div
+                    className="progress-fill"
+                    style={{ width: `${(selectedProducts.length / 1) * 100}%` }}
+                  ></div>
+                </div>
+                <div className="progress-text">
+                  <FaCheckCircle aria-hidden="true" />
+                  <span>{selectedProducts.length}/1 sản phẩm đã chọn</span>
+                </div>
+              </div>
 
-              {selectedCategory && (
-                <div className="product-grid">
-                  {filteredProducts.map((p) => (
-                    <div
-                      key={p.id}
-                      className={`product-card ${
-                        selectedProducts.find((sp) => sp.id === p.id)
-                          ? "selected"
-                          : ""
-                      }`}
-                      onClick={() => toggleProductSelect(p, "analyze")}
-                    >
-                      <img src={p.imageUrls?.[0]} alt={p.title} />
-                      <p className="product-title">{p.title}</p>
-                      <small>{p.price.toLocaleString()} VND</small>
-                    </div>
+              {/* Category Selection */}
+              <div className="category-section">
+                <label className="section-label">
+                  <FaFilter aria-hidden="true" />
+                  Chọn danh mục sản phẩm
+                </label>
+                <select
+                  className="ai-select enhanced"
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  aria-label="Chọn danh mục sản phẩm để phân tích"
+                >
+                  <option value="">-- Chọn danh mục --</option>
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.name}>
+                      {c.name} ({c.productCount} sản phẩm)
+                    </option>
                   ))}
+                </select>
+              </div>
+
+              {/* Product Selection */}
+              {selectedCategory && (
+                <div className="product-selection">
+                  <label className="section-label">
+                    <FaSearch aria-hidden="true" />
+                    Chọn 1 sản phẩm để phân tích
+                  </label>
+                  {filteredProducts.length > 0 ? (
+                    <div className="product-grid enhanced">
+                      {filteredProducts.map((p) => (
+                        <div
+                          key={p.id}
+                          className={`product-card enhanced ${
+                            selectedProducts.find((sp) => sp.id === p.id)
+                              ? "selected"
+                              : ""
+                          }`}
+                          onClick={() => toggleProductSelect(p, "analyze")}
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`Chọn sản phẩm ${p.title} để phân tích, giá ${p.price.toLocaleString()} VND`}
+                          aria-pressed={selectedProducts.find((sp) => sp.id === p.id) ? true : false}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              toggleProductSelect(p, "analyze");
+                            }
+                          }}
+                        >
+                          <div className="product-image">
+                            <img src={p.imageUrls?.[0]} alt={p.title} />
+                            {selectedProducts.find((sp) => sp.id === p.id) && (
+                              <div className="selection-indicator">
+                                <FaCheckCircle aria-hidden="true" />
+                              </div>
+                            )}
+                          </div>
+                          <div className="product-info">
+                            <h4 className="product-title">{p.title}</h4>
+                            <div className="product-price">{p.price.toLocaleString()} VND</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="empty-state">
+                      <FaSearch size={48} />
+                      <h3>Không có sản phẩm</h3>
+                      <p>Danh mục này chưa có sản phẩm nào để phân tích.</p>
+                    </div>
+                  )}
                 </div>
               )}
 
-              <button
-                className="ai-btn red mt-3"
-                onClick={handleAnalyze}
-                disabled={loading}
-              >
-                Phân Tích Ngay
-              </button>
+              {/* Action Button */}
+              <div className="action-section">
+                <button
+                  className="ai-btn secondary large"
+                  onClick={handleAnalyze}
+                  disabled={loading || selectedProducts.length !== 1}
+                  type="button"
+                  aria-label={loading ? "Đang xử lý phân tích" : "Bắt đầu phân tích sản phẩm đã chọn"}
+                >
+                  <FaChartLine aria-hidden="true" />
+                  {loading ? "Đang phân tích..." : "Phân tích ngay"}
+                </button>
+              </div>
 
-              {loading && <p>Đang xử lý phân tích AI...</p>}
+              {/* Loading State */}
+              {loading && (
+                <div className="loading-state">
+                  <div className="loading-spinner"></div>
+                  <p>AI đang phân tích sản phẩm chi tiết...</p>
+                  <div className="loading-progress">
+                    <div className="progress-fill animate"></div>
+                  </div>
+                </div>
+              )}
+
+              {/* Results */}
               {analyzeResult && (
-                <div className="compare-result">
-                  <h5>Kết quả Phân Tích:</h5>
-                  <div className="compare-text">{analyzeResult}</div>
+                <div className="results-section">
+                  <div className="results-header">
+                    <FaChartLine aria-hidden="true" />
+                    <h3>Kết quả phân tích AI</h3>
+                    <button
+                      className="copy-result-btn"
+                      onClick={() => navigator.clipboard.writeText(analyzeResult)}
+                      aria-label="Sao chép kết quả"
+                      title="Sao chép"
+                    >
+                      <FaCopy aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div className="compare-result enhanced">
+                    <div className="result-content">{analyzeResult}</div>
+                  </div>
                 </div>
               )}
             </div>
