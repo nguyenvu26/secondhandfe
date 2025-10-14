@@ -14,7 +14,7 @@ import ProductDetail from "./page/ProductDetail";
 import ProfilePage from "./page/ProfilePage";
 import WalletPage from "./page/WalletPage";
 import AddWallet from "./page/AddWallet";
-
+import Messenger from "./page/Messenger";
 
 function App() {
   return (
@@ -39,6 +39,7 @@ function App() {
             <Route path="/wallet" element={<WalletPage />} />
             <Route path="/add-wallet" element={<AddWallet />} />
 
+            <Route path="/messenger" element={<Messenger />} /> 
           </Routes>
         </div>
       </Router>
