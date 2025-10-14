@@ -1,54 +1,174 @@
+/* =========================================================
+   🎨 PROFILE PAGE - RECLLOOP MART MASTERPIECE
+   ========================================================= */
+
+/* 🌟 Design Tokens & Color Palette */
+:root {
+  /* Primary Colors */
+  --primary-gradient: linear-gradient(135deg, #ff6f00, #ff8c00);
+  --success-gradient: linear-gradient(135deg, #00c853, #00a651);
+  --warning-gradient: linear-gradient(135deg, #ffc107, #ffb300);
+  
+  /* Neutral Colors */
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --text-primary: #333;
+  --text-secondary: #666;
+  --border: rgba(255, 255, 255, 0.3);
+  
+  /* Spacing System */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  /* Shadows */
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================================
+   🎯 MAIN CONTAINER - CLEAN & SIMPLE
+   ========================================================= */
+
 .profile-container {
+  background: #f8f9fa;
+  min-height: 90vh;
+  padding: 20px;
   display: flex;
   justify-content: center;
-  align-items: center;
-  min-height: 85vh;
-  background: #f4f6f8;
-  padding: 30px;
+  align-items: flex-start;
+  padding-top: 40px;
 }
+
+/* =========================================================
+   💎 PROFILE CARD - COMPACT & MODERN
+   ========================================================= */
 
 .profile-card {
   background: #fff;
   border-radius: 16px;
-  padding: 40px 50px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 30px 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  max-width: 450px;
+  width: 100%;
+  position: relative;
   text-align: center;
-  width: 450px;
+  animation: fadeInUp 0.4s ease-out;
 }
 
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   👤 AVATAR SYSTEM - COMPACT & MODERN
+   ========================================================= */
+
 .avatar-circle {
-  width: 100px;
-  height: 100px;
-  background: #ffcc80;
-  color: #ff6f00;
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #ff6f00, #ff8c00);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 15px rgba(255, 112, 0, 0.2);
   border-radius: 50%;
-  font-size: 48px;
-  font-weight: bold;
+  font-size: 36px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 15px;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
+.avatar-circle::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 16px;
+  height: 16px;
+  background: #00c853;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.avatar-circle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 112, 0, 0.3);
+}
+
+/* =========================================================
+   📝 TYPOGRAPHY & TEXT HIERARCHY
+   ========================================================= */
+
 .profile-card h2 {
-  margin-bottom: 4px;
+  font-size: 22px;
+  font-weight: 600;
   color: #333;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
 }
 
 .email {
-  color: #888;
+  color: #666;
   font-size: 14px;
-  margin-bottom: 15px;
+  margin-bottom: 20px;
+  font-weight: 400;
 }
 
+/* =========================================================
+   📋 INFO BOX - COMPACT & CLEAN
+   ========================================================= */
+
 .info-box {
-  text-align: left;
   background: #fafafa;
-  padding: 15px 20px;
-  border-radius: 10px;
-  margin-bottom: 25px;
-  line-height: 1.6;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+  text-align: left;
+  border: 1px solid #eee;
+  line-height: 1.5;
 }
+
+.info-box p {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #555;
+  padding: 8px 0;
+}
+
+.info-box p:last-child {
+  margin-bottom: 0;
+}
+
+.info-box p::before {
+  margin-right: 10px;
+  font-size: 16px;
+}
+
+/* =========================================================
+   🔥 BUTTON SYSTEM - COMPACT & MODERN
+   ========================================================= */
 
 .edit-btn {
   background: #ff6f00;
@@ -56,19 +176,49 @@
   border: none;
   border-radius: 8px;
   padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  font-weight: bold;
-  transition: 0.2s;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(255, 112, 0, 0.2);
+  margin: 5px;
+  min-width: 120px;
 }
 
 .edit-btn:hover {
   background: #e55a00;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 112, 0, 0.3);
 }
 
-/* ==== Edit form ==== */
+.change-pass-btn {
+  background: #00c853;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 198, 83, 0.2);
+  margin: 5px;
+  min-width: 120px;
+}
+
+.change-pass-btn:hover {
+  background: #009d44;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 198, 83, 0.3);
+}
+
+/* =========================================================
+   📝 FORM DESIGN - COMPACT & SIMPLE
+   ========================================================= */
+
 .edit-form {
   text-align: left;
-  margin-top: 15px;
+  margin: 15px 0;
 }
 
 .edit-form label {
@@ -76,24 +226,36 @@
   font-weight: 600;
   color: #555;
   margin-bottom: 5px;
+  font-size: 13px;
 }
 
 .edit-form input,
 .edit-form select {
   width: 100%;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid #ddd;
   margin-bottom: 12px;
-  background: #f9f9f9;
+  background: #fff;
   font-size: 14px;
+  transition: border-color 0.3s ease;
 }
+
+.edit-form input:focus,
+.edit-form select:focus {
+  outline: none;
+  border-color: #ff6f00;
+}
+
+/* =========================================================
+   🎯 BUTTON GROUP - COMPACT LAYOUT
+   ========================================================= */
 
 .button-group {
   display: flex;
-  justify-content: center;
   gap: 10px;
-  margin-top: 10px;
+  justify-content: center;
+  margin-top: 15px;
 }
 
 .save-btn {
@@ -103,12 +265,16 @@
   padding: 10px 20px;
   border-radius: 8px;
   cursor: pointer;
-  font-weight: bold;
-  transition: 0.3s;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 196, 154, 0.2);
+  min-width: 100px;
 }
 
 .save-btn:hover {
   background: #009e7a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 196, 154, 0.3);
 }
 
 .cancel-btn {
@@ -118,30 +284,21 @@
   padding: 10px 20px;
   border-radius: 8px;
   cursor: pointer;
-  font-weight: bold;
-  transition: 0.3s;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 100px;
 }
 
 .cancel-btn:hover {
   background: #b3b3b3;
-}
-/* Nút đổi mật khẩu */
-.change-pass-btn {
-  background: #00c853;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 20px;
-  cursor: pointer;
-  font-weight: bold;
-  margin-top: 10px;
-  transition: 0.2s;
-}
-.change-pass-btn:hover {
-  background: #009d44;
+  transform: translateY(-1px);
 }
 
-/* ==== Modal ==== */
+/* =========================================================
+   🌟 MODAL SYSTEM - COMPACT & SIMPLE
+   ========================================================= */
+
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -153,22 +310,41 @@
   justify-content: center;
   align-items: center;
   z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .modal-box {
   background: white;
-  padding: 30px 35px;
+  padding: 25px;
   border-radius: 12px;
-  width: 400px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  text-align: left;
-  animation: fadeIn 0.3s ease;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .modal-box h3 {
   text-align: center;
   margin-bottom: 20px;
   color: #333;
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .modal-box label {
@@ -176,30 +352,113 @@
   display: block;
   margin-bottom: 6px;
   color: #555;
+  font-size: 13px;
 }
 
 .modal-box input {
   width: 100%;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid #ddd;
   margin-bottom: 12px;
-  background: #f9f9f9;
+  background: #fff;
+  font-size: 14px;
+}
+
+.modal-box input:focus {
+  outline: none;
+  border-color: #ff6f00;
 }
 
 .modal-buttons {
   display: flex;
   justify-content: space-between;
-  margin-top: 10px;
+  margin-top: 15px;
+  gap: 10px;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
+/* =========================================================
+   📱 RESPONSIVE DESIGN - COMPACT & MOBILE FRIENDLY
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 15px;
+    padding-top: 30px;
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
+  
+  .profile-card {
+    padding: 20px 15px;
+    margin: 0;
   }
+  
+  .avatar-circle {
+    width: 80px;
+    height: 80px;
+    font-size: 32px;
+  }
+  
+  .profile-card h2 {
+    font-size: 20px;
+  }
+  
+  .info-box {
+    padding: 15px;
+  }
+  
+  .button-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .edit-btn,
+  .change-pass-btn {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .profile-card {
+    max-width: 480px;
+    padding: 25px 20px;
+  }
+}
+
+/* =========================================================
+   ⚡ LOADING & UTILITIES
+   ========================================================= */
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 85vh;
+  font-size: 16px;
+  color: #666;
+}
+
+.loading::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ff6f00;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  margin-left: 10px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Focus styles for accessibility */
+.edit-btn:focus,
+.change-pass-btn:focus,
+.save-btn:focus,
+.cancel-btn:focus {
+  outline: 2px solid #ff6f00;
+  outline-offset: 2px;
 }
