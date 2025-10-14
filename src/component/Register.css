@@ -1,0 +1,124 @@
+.register-page {
+  min-height: 100vh;
+  background: #eef0f3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+}
+
+.register-container {
+  background: white;
+  padding: 40px 50px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 400px;
+  text-align: center;
+}
+
+.register-logo img {
+  width: 60px;
+  height: 60px;
+}
+
+.register-logo h2 {
+  font-weight: 700;
+  color: #1b1a2e;
+  margin-top: 8px;
+}
+
+.register-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #007bff;
+  margin-top: 10px;
+}
+
+.register-subtitle {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.name-row {
+  display: flex;
+  gap: 10px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 12px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 20px;
+  font-size: 13px;
+  color: #555;
+}
+
+.checkbox-row a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.checkbox-row a:hover {
+  text-decoration: underline;
+}
+
+.register-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #007bff, #0056d2);
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+  background: linear-gradient(135deg, #0056d2, #007bff);
+  transform: translateY(-2px);
+}
+
+.register-footer {
+  font-size: 13px;
+  color: #666;
+  margin-top: 20px;
+}
+
+.register-footer a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.register-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    width: 90%;
+    padding: 30px 25px;
+  }
+  .name-row {
+    flex-direction: column;
+  }
+}

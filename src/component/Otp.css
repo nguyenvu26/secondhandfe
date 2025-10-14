@@ -1,0 +1,80 @@
+.otp-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f9fafc;
+}
+
+.otp-box {
+  background: white;
+  border: 2px solid #dcd3ff;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  width: 350px;
+}
+
+.otp-title {
+  font-weight: 700;
+  font-size: 22px;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.otp-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.otp-inputs input {
+  width: 45px;
+  height: 50px;
+  font-size: 22px;
+  text-align: center;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.otp-inputs input:focus {
+  border-color: #6f42c1;
+  box-shadow: 0 0 5px rgba(111, 66, 193, 0.3);
+}
+
+.resend-text {
+  font-size: 14px;
+  color: #6c757d;
+  margin-bottom: 15px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.resend-text:hover {
+  text-decoration: underline;
+}
+
+.otp-btn {
+  width: 100%;
+  padding: 12px 0;
+  background: #6f42c1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.otp-btn:hover {
+  background: #5b34a6;
+}
