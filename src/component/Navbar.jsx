@@ -70,11 +70,7 @@ function Navbar() {
         </li>
 
         <li className="nav-item mx-2">
-          <a href="#" className="nav-link">Thông tin chung</a>
-        </li>
-
-        <li className="nav-item mx-2">
-          <a href="#" className="nav-link">Về Chúng Tôi</a>
+          <Link className="nav-link" to="/about">Về Chúng Tôi</Link>
         </li>
       </ul>
 

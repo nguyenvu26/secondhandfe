@@ -90,7 +90,7 @@
 }
 
 .product-price {
-  font-size: 1.1rem;
+  font-size: 1.1rem !important;
   font-weight: bold;
   color: #0066ff;
   margin-bottom: 0;

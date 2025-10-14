@@ -45,14 +45,6 @@ function ProductCard({ product }) {
         <p className="product-location text-muted">{product.locations}</p>
         <p className="product-price">${product.price.toLocaleString()}</p>
       </div>
-
-      {/* Nút xem thông tin */}
-      <div
-        className={`add-cart-btn ${hovered ? "show" : ""}`}
-        onClick={() => navigate(`/product/${product.id}`)}
-      >
-        <FaShoppingCart className="me-2" /> Thông tin sản phẩm
-      </div>
     </div>
   );
 }

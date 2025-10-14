@@ -3,6 +3,7 @@ import HeroSection from "../component/HeroSection";
 import CategoryFilter from "../component/CategoryFilter";
 import ProductCard from "../component/ProductCard";
 import AI from "../component/AI";
+import { Pagination } from "react-bootstrap";
 
 
 
@@ -12,6 +13,8 @@ function Home() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 8;
 
   // 🔹 Fetch dữ liệu sản phẩm
   useEffect(() => {
@@ -47,6 +50,7 @@ function Home() {
       );
       setFilteredProducts(filtered);
     }
+    setCurrentPage(1); // Reset về trang 1 khi đổi category
   }, [selectedCategory, allProducts]);
 
   return (
@@ -57,7 +61,7 @@ function Home() {
         <CategoryFilter onSelectCategory={setSelectedCategory} />
       </div>
 
-      <div className="container mt-5">
+      <div className="container" style={{ marginTop: '-20px' }}>
         <h4 className="text-center fw-bold mb-4 text-dark">
           {selectedCategory === "All"
             ? "Tất cả sản phẩm"
@@ -76,14 +80,63 @@ function Home() {
           </p>
         )}
 
+        {/* Hiển thị số lượng sản phẩm */}
         {!loading && !error && filteredProducts.length > 0 && (
-          <div className="row">
-            {filteredProducts.map((item) => (
-              <div key={item.id} className="col-sm-6 col-md-4 col-lg-3 mb-4">
-                <ProductCard product={item} />
+          <p className="text-center text-muted mb-3">
+            Hiển thị {Math.min(currentPage * itemsPerPage, filteredProducts.length)} / {filteredProducts.length} sản phẩm
+          </p>
+        )}
+
+        {!loading && !error && filteredProducts.length > 0 && (
+          <>
+            <div className="row">
+              {filteredProducts
+                .slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
+                .map((item) => (
+                  <div key={item.id} className="col-sm-6 col-md-4 col-lg-3 mb-4">
+                    <ProductCard product={item} />
+                  </div>
+                ))}
+            </div>
+
+            {/* Phân trang */}
+            {filteredProducts.length > itemsPerPage && (
+              <div className="d-flex justify-content-center mt-4">
+                <Pagination>
+                  <Pagination.First
+                    onClick={() => setCurrentPage(1)}
+                    disabled={currentPage === 1}
+                  />
+                  <Pagination.Prev
+                    onClick={() => setCurrentPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                  />
+
+                  {Array.from(
+                    { length: Math.ceil(filteredProducts.length / itemsPerPage) },
+                    (_, index) => (
+                      <Pagination.Item
+                        key={index + 1}
+                        active={index + 1 === currentPage}
+                        onClick={() => setCurrentPage(index + 1)}
+                      >
+                        {index + 1}
+                      </Pagination.Item>
+                    )
+                  )}
+
+                  <Pagination.Next
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                    disabled={currentPage === Math.ceil(filteredProducts.length / itemsPerPage)}
+                  />
+                  <Pagination.Last
+                    onClick={() => setCurrentPage(Math.ceil(filteredProducts.length / itemsPerPage))}
+                    disabled={currentPage === Math.ceil(filteredProducts.length / itemsPerPage)}
+                  />
+                </Pagination>
               </div>
-            ))}
-          </div>
+            )}
+          </>
         )}
       </div>
       <AI/>
