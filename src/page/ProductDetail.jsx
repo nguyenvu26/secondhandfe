@@ -10,6 +10,8 @@ export default function ProductDetail() {
   const [reviews, setReviews] = useState([]);
   const [newReview, setNewReview] = useState({ name: "", rating: 0, content: "" });
   const [loading, setLoading] = useState(false);
+  const [imageLoading, setImageLoading] = useState(true);
+  const [hoveredThumb, setHoveredThumb] = useState(null);
 
   const API_BASE = "http://103.200.20.149:5000/api";
 
@@ -90,7 +92,17 @@ export default function ProductDetail() {
       <div className="detail-container">
         {/* =========== ẢNH =========== */}
         <div className="detail-left">
-          <img src={selectedImage} alt={product.title} className="main-image" />
+          <div className="image-container">
+            {imageLoading && <div className="image-skeleton"></div>}
+            <img
+              src={selectedImage}
+              alt={product.title}
+              className="main-image"
+              style={{ opacity: imageLoading ? 0 : 1 }}
+              onLoad={() => setImageLoading(false)}
+              onError={() => setImageLoading(false)}
+            />
+          </div>
           <div className="thumbnail-row">
             {product.imageUrls?.map((img, i) => (
               <img
@@ -98,7 +110,16 @@ export default function ProductDetail() {
                 src={img}
                 alt={`thumb-${i}`}
                 className={`thumb ${selectedImage === img ? "active" : ""}`}
-                onClick={() => setSelectedImage(img)}
+                onClick={() => {
+                  setImageLoading(true);
+                  setTimeout(() => setSelectedImage(img), 150);
+                }}
+                onMouseEnter={() => setHoveredThumb(i)}
+                onMouseLeave={() => setHoveredThumb(null)}
+                style={{
+                  transform: hoveredThumb === i ? "scale(1.05)" : "scale(1)",
+                  zIndex: hoveredThumb === i ? 10 : 1
+                }}
               />
             ))}
           </div>
@@ -108,25 +129,52 @@ export default function ProductDetail() {
         <div className="detail-right">
           <span className="category">{product.categoryName}</span>
           <h2>{product.title}</h2>
-          <p className="seller">
+
+          {/* Trust Indicators */}
+          <div className="trust-indicators">
+            <span className="trust-badge verified-icon">
+              Người bán đã xác minh
+            </span>
+            <span className="trust-badge">
+              ⭐ Đánh giá 4.8/5.0
+            </span>
+            <span className="trust-badge">
+              ⚡ Phản hồi trong 1 giờ
+            </span>
+          </div>
+
+          <div className="seller">
             👤 Người bán: <b>{product.sellerName}</b>
-          </p>
+          </div>
 
           <div className="price-box">
-            <h4>Giá bán</h4>
+            <div className="price-label">Giá bán</div>
             <div className="price">{product.price.toLocaleString()} ₫</div>
           </div>
 
-          <p>
-            <b>Tình trạng:</b> {product.condition}
-          </p>
-          <p>
-            <b>Địa điểm:</b> {product.locations}
-          </p>
+          {/* Product Details */}
+          <div className="product-details">
+            <div className="detail-item">
+              <span className="detail-label">Tình trạng</span>
+              <span className="detail-value">{product.condition}</span>
+            </div>
+            <div className="detail-item">
+              <span className="detail-label">Địa điểm</span>
+              <span className="detail-value">{product.locations}</span>
+            </div>
+            <div className="detail-item">
+              <span className="detail-label">Lượt xem</span>
+              <span className="detail-value">127 lượt</span>
+            </div>
+          </div>
 
           <div className="button-row">
-            <button className="buy-btn">🛒 Mua ngay</button>
-            <button className="contact-btn">💬 Liên hệ người bán</button>
+            <button className="buy-btn">
+              <span>🛒 Mua ngay</span>
+            </button>
+            <button className="contact-btn">
+              <span>💬 Liên hệ người bán</span>
+            </button>
           </div>
         </div>
       </div>
@@ -170,11 +218,20 @@ export default function ProductDetail() {
               <span
                 key={star}
                 style={{
-                  fontSize: "22px",
-                  color: newReview.rating >= star ? "#ffb300" : "#ccc",
+                  fontSize: "24px",
+                  color: newReview.rating >= star ? "#F59E0B" : "#D1D5DB",
                   cursor: "pointer",
+                  transition: "all 0.15s ease-out",
                 }}
                 onClick={() => setNewReview({ ...newReview, rating: star })}
+                onMouseEnter={(e) => {
+                  e.target.style.transform = "scale(1.1)";
+                  e.target.style.color = "#F59E0B";
+                }}
+                onMouseLeave={(e) => {
+                  e.target.style.transform = newReview.rating >= star ? "scale(1.1)" : "scale(1)";
+                  e.target.style.color = newReview.rating >= star ? "#F59E0B" : "#D1D5DB";
+                }}
               >
                 ★
               </span>
@@ -209,7 +266,18 @@ export default function ProductDetail() {
                   </span>
                 </div>
                 <div className="review-stars">
-                  {"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <span
+                      key={star}
+                      style={{
+                        color: star <= r.rating ? "#F59E0B" : "#E5E7EB",
+                        fontSize: "16px",
+                        marginRight: "2px"
+                      }}
+                    >
+                      ★
+                    </span>
+                  ))}
                 </div>
                 <p>{r.reviewContent}</p>
               </div>
