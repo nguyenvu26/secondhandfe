@@ -4,6 +4,7 @@
   padding: 40px 80px;
 }
 
+/* ==== ẢNH & CHI TIẾT ==== */
 .detail-container {
   display: flex;
   justify-content: space-between;
@@ -11,7 +12,6 @@
   align-items: flex-start;
 }
 
-/* ==== ẢNH ==== */
 .detail-left {
   flex: 1.2;
 }
@@ -38,12 +38,10 @@
   cursor: pointer;
   transition: 0.2s;
 }
-
 .thumb.active {
   border-color: #e0aaff;
 }
 
-/* ==== THÔNG TIN ==== */
 .detail-right {
   flex: 1;
   background: #fff;
@@ -52,6 +50,7 @@
   box-shadow: 0 2px 12px rgba(224, 170, 255, 0.1);
 }
 
+/* ==== THÔNG TIN ==== */
 .category {
   background: #e0aaff;
   color: #4a5568;
@@ -59,12 +58,10 @@
   border-radius: 6px;
   font-size: 13px;
 }
-
 .seller {
   color: #444;
   margin-top: 10px;
 }
-
 .price-box {
   background: #f8f4ff;
   padding: 15px;
@@ -72,20 +69,18 @@
   text-align: center;
   margin: 20px 0;
 }
-
 .price {
   color: #b794f6;
   font-size: 24px;
   font-weight: 700;
 }
-
 .button-row {
   display: flex;
   gap: 10px;
   margin-top: 15px;
 }
-
-.buy-btn {
+.buy-btn,
+.contact-btn {
   flex: 1;
   background: #b794f6;
   color: white;
@@ -96,13 +91,14 @@
   cursor: pointer;
   transition: 0.3s ease;
 }
-
+.buy-btn {
+  background: #ff6f00;
+}
 .buy-btn:hover {
   background: #9f7aea;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(183, 148, 246, 0.3);
 }
-
 .contact-btn {
   flex: 1;
   background: transparent;
@@ -114,7 +110,6 @@
   cursor: pointer;
   transition: 0.3s ease;
 }
-
 .contact-btn:hover {
   background: #f8f4ff;
   border-color: #b794f6;
@@ -130,28 +125,24 @@
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(224, 170, 255, 0.08);
 }
-
 .spec-section h3 {
   margin-bottom: 15px;
 }
-
 .spec-table {
   width: 100%;
   border-collapse: collapse;
 }
-
 .spec-table td {
   border-bottom: 1px solid #e2e8f0;
   padding: 12px 15px;
 }
-
 .spec-table td:first-child {
   width: 35%;
   font-weight: 600;
   color: #4a5568;
 }
 
-/* ==== REVIEW ==== */
+/* ==== REVIEW FORM ==== */
 .review-section {
   background: white;
   margin-top: 60px;
@@ -159,19 +150,15 @@
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(224, 170, 255, 0.08);
 }
-
 .review-form {
   background: #f8f4ff;
   padding: 20px;
   border-radius: 10px;
   margin-bottom: 25px;
 }
-
 .review-form h4 {
   margin-bottom: 10px;
 }
-
-.review-form input,
 .review-form textarea {
   width: 100%;
   padding: 10px;
@@ -180,7 +167,6 @@
   background: #f4f4f4;
   margin-bottom: 10px;
 }
-
 .submit-btn {
   background: #b794f6;
   color: white;
@@ -206,18 +192,27 @@
   box-shadow: none;
 }
 
-/* ==== REVIEW CARD ==== */
-.review-card {
+/* ==== REVIEW LIST ==== */
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.review-item {
   display: flex;
   gap: 15px;
   border-bottom: 1px solid #e2e8f0;
   padding: 15px 0;
   align-items: flex-start;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
 }
-
-.review-avatar {
-  width: 40px;
-  height: 40px;
+.review-left {
+  margin-right: 12px;
+}
+.review-avatar-circle {
+  width: 45px;
+  height: 45px;
   border-radius: 50%;
   background: #e0aaff;
   color: #ffffff;
@@ -227,25 +222,23 @@
   align-items: center;
   justify-content: center;
 }
-
-.review-content {
+.review-right {
   flex: 1;
 }
-
 .review-header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  font-size: 14px;
-  color: #777;
 }
-
+.review-name {
+  font-weight: 600;
+  color: #333;
+}
 .review-stars {
   color: #b794f6;
   font-size: 15px;
   margin: 5px 0;
 }
-
-/* ==== TRỐNG DƯỚI ==== */
 .page-bottom-space {
   height: 200px;
 }
