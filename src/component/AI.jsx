@@ -294,9 +294,9 @@ function AIAssistant() {
             // 💬 Chat box
             <div className="ai-chat">
               {/* Chat Header with Back Button */}
-              <div className="chat-header">
+              <div className="ai-chat-header">
                 <button
-                  className="chat-back-btn"
+                  className="ai-chat-back-btn"
                   onClick={() => setIsChatting(false)}
                   type="button"
                   aria-label="Quay lại menu chính"
@@ -304,13 +304,13 @@ function AIAssistant() {
                   <FaArrowLeft aria-hidden="true" />
                   <span>Quay lại</span>
                 </button>
-                <div className="chat-title">
+                <div className="ai-chat-title">
                   <FaRobot aria-hidden="true" />
                   <span>Chat với AI</span>
                 </div>
                 {messages.length > 0 && (
                   <button
-                    className="chat-clear-btn"
+                    className="ai-chat-clear-btn"
                     onClick={clearChat}
                     type="button"
                     aria-label="Xóa lịch sử trò chuyện"
@@ -321,9 +321,9 @@ function AIAssistant() {
                 )}
               </div>
 
-              <div className="chat-messages" ref={chatContainerRef}>
+              <div className="ai-chat-messages" ref={chatContainerRef}>
                 {messages.length === 0 && !loading && (
-                  <div className="chat-welcome">
+                  <div className="ai-chat-welcome">
                     <FaRobot size={48} />
                     <h3>Xin chào! Tôi có thể giúp gì cho bạn?</h3>
                     <p>Hỏi tôi về sản phẩm, giá cả, hoặc bất kỳ điều gì liên quan đến Recloop Mart.</p>
@@ -333,24 +333,24 @@ function AIAssistant() {
                 {messages.map((msg, i) => (
                   <div
                     key={i}
-                    className={`chat-message-wrapper ${msg.role}`}
+                    className={`ai-chat-message-wrapper ${msg.role}`}
                   >
-                    <div className={`chat-message ${msg.role}`}>
-                      <div className="message-avatar">
+                    <div className={`ai-chat-message ${msg.role}`}>
+                      <div className="ai-message-avatar">
                         {msg.role === "user" ? (
                           <FaUser aria-hidden="true" />
                         ) : (
                           <FaRobot aria-hidden="true" />
                         )}
                       </div>
-                      <div className="message-content">
-                        <div className="message-text">{msg.text}</div>
-                        <div className="message-meta">
-                          <span className="message-time">{msg.timestamp}</span>
-                          <div className="message-actions">
+                      <div className="ai-message-content">
+                        <div className="ai-message-text">{msg.text}</div>
+                        <div className="ai-message-meta">
+                          <span className="ai-message-time">{msg.timestamp}</span>
+                          <div className="ai-message-actions">
                             <button
                               onClick={() => copyMessage(msg.text)}
-                              className="message-action-btn"
+                              className="ai-message-action-btn"
                               aria-label="Sao chép tin nhắn"
                               title="Sao chép"
                             >
@@ -359,7 +359,7 @@ function AIAssistant() {
                             {msg.role === 'user' && (
                               <button
                                 onClick={() => retryMessage(i)}
-                                className="message-action-btn"
+                                className="ai-message-action-btn"
                                 aria-label="Gửi lại tin nhắn"
                                 title="Gửi lại"
                               >
@@ -374,17 +374,17 @@ function AIAssistant() {
                 ))}
 
                 {loading && (
-                  <div className="chat-message-wrapper ai">
-                    <div className="chat-message ai">
-                      <div className="message-avatar">
+                  <div className="ai-chat-message-wrapper ai">
+                    <div className="ai-chat-message ai">
+                      <div className="ai-message-avatar">
                         <FaRobot aria-hidden="true" />
                       </div>
-                      <div className="message-content">
-                        <div className="typing-indicator">
+                      <div className="ai-message-content">
+                        <div className="ai-typing-indicator">
                           <span></span>
                           <span></span>
                           <span></span>
-                          <div className="typing-text">AI đang trả lời...</div>
+                          <div className="ai-typing-text">AI đang trả lời...</div>
                         </div>
                       </div>
                     </div>
@@ -394,7 +394,7 @@ function AIAssistant() {
                 <div ref={messagesEndRef} />
               </div>
 
-              <div className="chat-input">
+              <div className="ai-chat-input">
                 <textarea
                   placeholder="Nhập tin nhắn..."
                   value={input}
