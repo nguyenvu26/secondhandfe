@@ -8,8 +8,9 @@ export default function ProductDetail() {
   const [product, setProduct] = useState(null);
   const [selectedImage, setSelectedImage] = useState("");
   const [reviews, setReviews] = useState([]);
-  const [newReview, setNewReview] = useState({ name: "", rating: 0, content: "" });
+  const [newReview, setNewReview] = useState({ rating: 0, content: "" });
   const [loading, setLoading] = useState(false);
+  const [reviewLoading, setReviewLoading] = useState(false);
 
   const API_BASE = "http://103.200.20.149:5000/api";
 
@@ -25,16 +26,29 @@ export default function ProductDetail() {
   }, [id]);
 
   // === FETCH REVIEWS ===
+  const fetchReviews = async () => {
+    const token = localStorage.getItem("token");
+    setReviewLoading(true);
+    try {
+      const res = await axios.get(`${API_BASE}/ProductReview/${id}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      setReviews(res.data);
+    } catch (err) {
+      console.error("Lỗi khi tải đánh giá:", err);
+      setReviews([]);
+    } finally {
+      setReviewLoading(false);
+    }
+  };
+
   useEffect(() => {
-    axios
-      .get(`${API_BASE}/ProductReview/${id}`)
-      .then((res) => setReviews(res.data))
-      .catch(() => setReviews([])); // Nếu NotFound thì để rỗng
+    fetchReviews();
   }, [id]);
 
   if (!product) return <div className="loading">Đang tải sản phẩm...</div>;
 
-  // === HANDLE POST REVIEW ===
+  // === POST REVIEW ===
   const handleSubmitReview = async () => {
     const token = localStorage.getItem("token");
     if (!token) {
@@ -43,7 +57,7 @@ export default function ProductDetail() {
     }
 
     if (!newReview.rating || !newReview.content.trim()) {
-      alert("Vui lòng nhập đầy đủ thông tin và chọn số sao!");
+      alert("Vui lòng nhập nội dung và chọn số sao!");
       return;
     }
 
@@ -53,10 +67,6 @@ export default function ProductDetail() {
       reviewContent: newReview.content,
       isVerifiedPurchase: true,
     };
-      // 👉 Thêm dòng này
-  console.log("=== DEBUG POST Review ===");
-  console.log("Token:", token);
-  console.log("Payload:", payload);
 
     try {
       setLoading(true);
@@ -67,15 +77,9 @@ export default function ProductDetail() {
         },
       });
 
-      // Sau khi gửi xong → refresh danh sách review
-  // ✅ Sau khi gửi xong → refresh danh sách review (có token)
-  const res = await axios.get(`${API_BASE}/ProductReview/${id}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  setReviews(res.data);
+      await fetchReviews(); // refresh danh sách review
 
-      // Reset form
-      setNewReview({ name: "", rating: 0, content: "" });
+      setNewReview({ rating: 0, content: "" });
       alert("Đánh giá của bạn đã được gửi!");
     } catch (err) {
       console.error(err);
@@ -88,7 +92,7 @@ export default function ProductDetail() {
   return (
     <div className="detail-wrapper">
       <div className="detail-container">
-        {/* =========== ẢNH =========== */}
+        {/* ==== ẢNH ==== */}
         <div className="detail-left">
           <img src={selectedImage} alt={product.title} className="main-image" />
           <div className="thumbnail-row">
@@ -104,7 +108,7 @@ export default function ProductDetail() {
           </div>
         </div>
 
-        {/* =========== THÔNG TIN =========== */}
+        {/* ==== THÔNG TIN ==== */}
         <div className="detail-right">
           <span className="category">{product.categoryName}</span>
           <h2>{product.title}</h2>
@@ -131,7 +135,7 @@ export default function ProductDetail() {
         </div>
       </div>
 
-      {/* =========== THÔNG SỐ =========== */}
+      {/* ==== THÔNG SỐ ==== */}
       <div className="spec-section">
         <h3>Thông số kỹ thuật</h3>
         <table className="spec-table">
@@ -152,18 +156,12 @@ export default function ProductDetail() {
         </table>
       </div>
 
-      {/* =========== REVIEW =========== */}
+      {/* ==== REVIEW ==== */}
       <div className="review-section">
         <h3>Đánh giá sản phẩm</h3>
 
         <div className="review-form">
           <h4>Viết đánh giá của bạn</h4>
-          <input
-            type="text"
-            placeholder="Tên của bạn"
-            value={newReview.name}
-            onChange={(e) => setNewReview({ ...newReview, name: e.target.value })}
-          />
 
           <div className="rating-input">
             {[1, 2, 3, 4, 5].map((star) => (
@@ -182,39 +180,56 @@ export default function ProductDetail() {
           </div>
 
           <textarea
-            placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm..."
+            placeholder="Chia sẻ trải nghiệm của bạn..."
             value={newReview.content}
-            onChange={(e) => setNewReview({ ...newReview, content: e.target.value })}
+            onChange={(e) =>
+              setNewReview({ ...newReview, content: e.target.value })
+            }
           ></textarea>
 
-          <button className="submit-btn" onClick={handleSubmitReview} disabled={loading}>
+          <button
+            className="submit-btn"
+            onClick={handleSubmitReview}
+            disabled={loading}
+          >
             {loading ? "Đang gửi..." : "Gửi đánh giá"}
           </button>
         </div>
 
         <h4>Tất cả đánh giá</h4>
-        {reviews.length === 0 ? (
+
+        {reviewLoading ? (
+          <p>⏳ Đang tải đánh giá...</p>
+        ) : reviews.length === 0 ? (
           <p>Chưa có đánh giá nào cho sản phẩm này.</p>
         ) : (
-          reviews.map((r) => (
-            <div className="review-card" key={r.id}>
-              <div className="review-avatar">
-                {r.userName ? r.userName.charAt(0) : "U"}
-              </div>
-              <div className="review-content">
-                <div className="review-header">
-                  <b>{r.userName || "Người dùng"}</b>
+          <div className="reviews-list">
+            {reviews.map((r) => (
+              <div className="review-item" key={r.id}>
+                <div className="review-left">
+                  <div className="review-avatar-circle">
+                    {r.userName ? r.userName.charAt(0).toUpperCase() : "?"}
+                  </div>
+                </div>
+
+                <div className="review-right">
+                  <div className="review-header">
+                    <span className="review-name">
+                      {r.userName || "Người dùng"}
+                    </span>
+                    <span className="review-stars">
+                      {"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}
+                    </span>
+                  </div>
                   <span className="review-date">
                     {new Date(r.createdAt).toLocaleDateString("vi-VN")}
                   </span>
+
+                  <p className="review-content-text">{r.reviewContent}</p>
                 </div>
-                <div className="review-stars">
-                  {"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}
-                </div>
-                <p>{r.reviewContent}</p>
               </div>
-            </div>
-          ))
+            ))}
+          </div>
         )}
       </div>
 
