@@ -1273,7 +1273,7 @@
   background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
 }
 
-.chat-header {
+.ai-chat-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1286,7 +1286,7 @@
   z-index: 10;
 }
 
-.chat-back-btn {
+.ai-chat-back-btn {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1302,12 +1302,12 @@
   backdrop-filter: blur(10px);
 }
 
-.chat-back-btn:hover {
+.ai-chat-back-btn:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: translateX(-2px);
 }
 
-.chat-title {
+.ai-chat-title {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1315,7 +1315,7 @@
   font-weight: 600;
 }
 
-.chat-clear-btn {
+.ai-chat-clear-btn {
   background: rgba(255, 255, 255, 0.2);
   border: none;
   color: white;
@@ -1330,12 +1330,12 @@
   font-size: 14px;
 }
 
-.chat-clear-btn:hover {
+.ai-chat-clear-btn:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.1);
 }
 
-.chat-messages {
+.ai-chat-messages {
   flex: 1;
   min-height: 200px;
   max-height: 400px;
@@ -1367,45 +1367,45 @@
   background: linear-gradient(135deg, #5a6fd8, #6a4190);
 }
 
-.chat-welcome {
+.ai-chat-welcome {
   text-align: center;
   padding: 40px 20px;
   color: #666;
 }
 
-.chat-welcome h3 {
+.ai-chat-welcome h3 {
   margin: 16px 0 8px 0;
   color: #333;
   font-size: 18px;
 }
 
-.chat-welcome p {
+.ai-chat-welcome p {
   margin: 0;
   font-size: 14px;
   color: #666;
 }
 
-.chat-message-wrapper {
+.ai-chat-message-wrapper {
   display: flex;
   margin-bottom: 8px;
 }
 
-.chat-message-wrapper.user {
+.ai-chat-message-wrapper.user {
   justify-content: flex-end;
 }
 
-.chat-message {
+.ai-chat-message {
   display: flex;
   gap: 12px;
   max-width: 80%;
   animation: messageSlideIn 0.3s ease-out;
 }
 
-.chat-message.user {
+.ai-chat-message.user {
   flex-direction: row-reverse;
 }
 
-.message-avatar {
+.ai-message-avatar {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -1419,16 +1419,16 @@
   box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
 
-.chat-message.user .message-avatar {
+.ai-chat-message.user .ai-message-avatar {
   background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
 }
 
-.message-content {
+.ai-message-content {
   flex: 1;
   min-width: 0;
 }
 
-.message-text {
+.ai-message-text {
   background: white;
   padding: 12px 16px;
   border-radius: 18px;
@@ -1439,12 +1439,12 @@
   position: relative;
 }
 
-.chat-message.user .message-text {
+.ai-chat-message.user .ai-message-text {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
 }
 
-.message-meta {
+.ai-message-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1453,28 +1453,28 @@
   transition: opacity 0.2s ease;
 }
 
-.chat-message-wrapper:hover .message-meta {
+.ai-chat-message-wrapper:hover .ai-message-meta {
   opacity: 1;
 }
 
-.message-time {
+.ai-message-time {
   font-size: 11px;
   color: #666;
   margin-left: 12px;
 }
 
-.chat-message.user .message-time {
+.ai-chat-message.user .ai-message-time {
   margin-left: 0;
   margin-right: 12px;
   color: rgba(255, 255, 255, 0.8);
 }
 
-.message-actions {
+.ai-message-actions {
   display: flex;
   gap: 4px;
 }
 
-.message-action-btn {
+.ai-message-action-btn {
   background: rgba(255, 255, 255, 0.9);
   border: none;
   width: 24px;
@@ -1495,16 +1495,16 @@
   opacity: 1;
 }
 
-.chat-message.user .message-action-btn {
+.ai-chat-message.user .ai-message-action-btn {
   background: rgba(255, 255, 255, 0.2);
   color: white;
 }
 
-.chat-message.user .message-action-btn:hover {
+.ai-chat-message.user .ai-message-action-btn:hover {
   background: rgba(255, 255, 255, 0.3);
 }
 
-.typing-indicator {
+.ai-typing-indicator {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1522,21 +1522,21 @@
   animation: typingDot 1.4s infinite ease-in-out;
 }
 
-.typing-indicator span:nth-child(2) {
+.ai-typing-indicator span:nth-child(2) {
   animation-delay: 0.2s;
 }
 
-.typing-indicator span:nth-child(3) {
+.ai-typing-indicator span:nth-child(3) {
   animation-delay: 0.4s;
 }
 
-.typing-text {
+.ai-typing-text {
   font-size: 14px;
   color: #666;
   margin-left: 8px;
 }
 
-.chat-input {
+.ai-chat-input {
   display: flex;
   padding: 16px 20px;
   gap: 12px;
@@ -1567,7 +1567,7 @@
   opacity: 1;
 }
 
-.chat-input textarea {
+.ai-chat-input textarea {
   flex: 1;
   border: 2px solid rgba(0, 0, 0, 0.1);
   border-radius: 22px;
@@ -1580,18 +1580,18 @@
   background: #f8f9fa;
 }
 
-.chat-input textarea:focus {
+.ai-chat-input textarea:focus {
   border-color: #667eea;
   background: white;
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
-.chat-input textarea:disabled {
+.ai-chat-input textarea:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.chat-input button {
+.ai-chat-input button {
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -1606,60 +1606,60 @@
   flex-shrink: 0;
 }
 
-.chat-input button.active {
+.ai-chat-input button.active {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
 }
 
-.chat-input button:disabled {
+.ai-chat-input button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.chat-input button:hover:not(:disabled) {
+.ai-chat-input button:hover:not(:disabled) {
   transform: scale(1.05);
 }
 
-/* Responsive cho chat */
+/* Responsive cho AI chat */
 @media (max-width: 768px) {
   .ai-chat {
     max-height: 500px;
   }
 
-  .chat-header {
+  .ai-chat-header {
     padding: 10px 16px;
   }
 
-  .chat-messages {
+  .ai-chat-messages {
     padding: 16px;
     gap: 12px;
     min-height: 150px;
     max-height: 300px;
   }
 
-  .chat-message {
+  .ai-chat-message {
     max-width: 85%;
   }
 
-  .message-text {
+  .ai-message-text {
     padding: 10px 14px;
     font-size: 13px;
   }
 
-  .chat-input {
+  .ai-chat-input {
     padding: 12px 16px;
   }
 
-  .chat-input::before {
+  .ai-chat-input::before {
     display: none;
   }
 
-  .chat-input textarea {
+  .ai-chat-input textarea {
     font-size: 13px;
   }
 
-  .chat-input textarea::placeholder {
+  .ai-chat-input textarea::placeholder {
     font-size: 13px;
   }
 }

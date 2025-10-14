@@ -11,6 +11,7 @@ export default function ProductDetail() {
   const [newReview, setNewReview] = useState({ rating: 0, content: "" });
   const [loading, setLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(true);
+  const [reviewLoading, setReviewLoading] = useState(false);
   const [hoveredThumb, setHoveredThumb] = useState(null);
 
   const API_BASE = "http://103.200.20.149:5000/api";
