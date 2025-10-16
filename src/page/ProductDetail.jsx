@@ -4,7 +4,6 @@ import axios from "axios";
 import "./ProductDetail.css";
 import ChatPopup from "../component/ChatPopup"; // import component chat
 
-
 export default function ProductDetail() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
@@ -49,6 +48,7 @@ export default function ProductDetail() {
 
   useEffect(() => {
     fetchReviews();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   if (!product) return <div className="loading">Đang tải sản phẩm...</div>;
@@ -125,7 +125,7 @@ export default function ProductDetail() {
                 onMouseLeave={() => setHoveredThumb(null)}
                 style={{
                   transform: hoveredThumb === i ? "scale(1.05)" : "scale(1)",
-                  zIndex: hoveredThumb === i ? 10 : 1
+                  zIndex: hoveredThumb === i ? 10 : 1,
                 }}
               />
             ))}
@@ -142,22 +142,20 @@ export default function ProductDetail() {
             <span className="trust-badge verified-icon">
               Người bán đã xác minh
             </span>
-            <span className="trust-badge">
-              ⭐ Đánh giá 4.8/5.0
-            </span>
-            <span className="trust-badge">
-              ⚡ Phản hồi trong 1 giờ
-            </span>
+            <span className="trust-badge">⭐ Đánh giá 4.8/5.0</span>
+            <span className="trust-badge">⚡ Phản hồi trong 1 giờ</span>
           </div>
 
-       <div className="seller">
-  <img
-    src={product.sellerAvatar || "https://via.placeholder.com/50"}
-    alt={product.sellerName}
-    className="seller-avatar"
-  />
-  <span>👤 Người bán: <b>{product.sellerName}</b></span>
-</div>
+          <div className="seller">
+            <img
+              src={product.sellerAvatar || "https://via.placeholder.com/50"}
+              alt={product.sellerName}
+              className="seller-avatar"
+            />
+            <span>
+              👤 Người bán: <b>{product.sellerName}</b>
+            </span>
+          </div>
 
           <div className="price-box">
             <div className="price-label">Giá bán</div>
@@ -184,9 +182,9 @@ export default function ProductDetail() {
             <button className="buy-btn">
               <span>🛒 Mua ngay</span>
             </button>
-             <button className="contact-btn" onClick={() => setChatOpen(true)}>
-    <span>💬 Liên hệ người bán</span>
-  </button>
+            <button className="contact-btn" onClick={() => setChatOpen(true)}>
+              <span>💬 Liên hệ người bán</span>
+            </button>
           </div>
         </div>
       </div>
@@ -235,8 +233,10 @@ export default function ProductDetail() {
                   e.target.style.color = "#F59E0B";
                 }}
                 onMouseLeave={(e) => {
-                  e.target.style.transform = newReview.rating >= star ? "scale(1.1)" : "scale(1)";
-                  e.target.style.color = newReview.rating >= star ? "#F59E0B" : "#D1D5DB";
+                  e.target.style.transform =
+                    newReview.rating >= star ? "scale(1.1)" : "scale(1)";
+                  e.target.style.color =
+                    newReview.rating >= star ? "#F59E0B" : "#D1D5DB";
                 }}
               >
                 ★
@@ -271,44 +271,45 @@ export default function ProductDetail() {
           <div className="reviews-list">
             {reviews.map((r) => (
               <div className="review-item" key={r.id}>
-  <div className="review-left">
-    <img
-      src={r.userAvatar || "https://via.placeholder.com/50"}
-      alt={r.userName}
-      className="review-avatar"
-    />
-  </div>
+                <div className="review-left">
+                  <img
+                    src={r.userAvatar || "https://via.placeholder.com/50"}
+                    alt={r.userName}
+                    className="review-avatar"
+                  />
+                </div>
 
-  <div className="review-right">
-    <div className="review-header">
-      <span className="review-name">{r.userName || "Người dùng"}</span>
-      <span className="review-stars">
-        {"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}
-      </span>
-    </div>
-    <span className="review-date">
-      {new Date(r.createdAt).toLocaleDateString("vi-VN")}
-    </span>
-    <p className="review-content-text">{r.reviewContent}</p>
-  </div>
-</div>
-))}
+                <div className="review-right">
+                  <div className="review-header">
+                    <span className="review-name">
+                      {r.userName || "Người dùng"}
+                    </span>
+                    <span className="review-stars">
+                      {"★".repeat(r.rating)}
+                      {"☆".repeat(5 - r.rating)}
+                    </span>
+                  </div>
+                  <span className="review-date">
+                    {new Date(r.createdAt).toLocaleDateString("vi-VN")}
+                  </span>
+                  <p className="review-content-text">{r.reviewContent}</p>
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </div>
 
       <div className="page-bottom-space"></div>
       {chatOpen && (
-  <ChatPopup
-    sellerId={product.sellerId}
-    sellerName={product.sellerName}
-        sellerAvatar={product.sellerAvatar}  // ✅ thêm dòng này
-
-    productId={product.id}
-    onClose={() => setChatOpen(false)}
-  />
-)}
-
+        <ChatPopup
+          sellerId={product.sellerId}
+          sellerName={product.sellerName}
+          sellerAvatar={product.sellerAvatar} // ✅ thêm dòng này
+          productId={product.id}
+          onClose={() => setChatOpen(false)}
+        />
+      )}
     </div>
   );
 }

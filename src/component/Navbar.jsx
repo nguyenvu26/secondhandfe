@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { FaShoppingBag } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 import avatarDefault from "../assets/avatar.jpg";
@@ -39,7 +38,7 @@ function Navbar() {
   return (
     <nav className="navbar navbar-expand-lg bg-dark navbar-dark px-4 py-3 shadow">
       {/* Logo */}
-     <Link className="navbar-brand d-flex align-items-center" to="/">
+      <Link className="navbar-brand d-flex align-items-center" to="/">
         <img src={logo} alt="Recloop Mart" className="navbar-logo" />
         <strong>Recloop Mart</strong>
       </Link>
@@ -47,39 +46,60 @@ function Navbar() {
       {/* Menu chính */}
       <ul className="navbar-nav ms-auto align-items-center">
         <li className="nav-item mx-2">
-          <Link className="nav-link" to="/">Trang chủ</Link>
+          <Link className="nav-link" to="/">
+            Trang chủ
+          </Link>
         </li>
 
         <li className="nav-item dropdown service-dropdown mx-2">
-          <a href="#" className="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">
+          <button
+            className="nav-link dropdown-toggle"
+            data-bs-toggle="dropdown"
+            style={{
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              padding: "0.5rem 1rem",
+            }}
+          >
             Dịch vụ
-          </a>
+          </button>
           <ul className="dropdown-menu custom-dropdown shadow-lg">
-        <li>
-  <Link className="dropdown-item" to="/add-product">
-    🛒 Đăng bán sản phẩm
-  </Link>
-</li>
+            <li>
+              <Link className="dropdown-item" to="/add-product">
+                🛒 Đăng bán sản phẩm
+              </Link>
+            </li>
 
-<li>
-  <Link className="dropdown-item" to="/your-products">
-    📦 Sản phẩm của bạn
-  </Link>
-</li>
-            <li><a className="dropdown-item" href="#">⚙️ Quản lý tài khoản</a></li>
+            <li>
+              <Link className="dropdown-item" to="/your-products">
+                📦 Sản phẩm của bạn
+              </Link>
+            </li>
+            <li>
+              <Link className="dropdown-item" to="/profile">
+                ⚙️ Quản lý tài khoản
+              </Link>
+            </li>
           </ul>
         </li>
 
         <li className="nav-item mx-2">
-          <Link className="nav-link" to="/about">Về Chúng Tôi</Link>
+          <Link className="nav-link" to="/about">
+            Về Chúng Tôi
+          </Link>
         </li>
       </ul>
 
       {/* ✅ Nếu chưa đăng nhập */}
       {!user ? (
         <div className="d-flex ms-3">
-          <Link to="/login" className="btn btn-outline-light me-2">Đăng Nhập</Link>
-          <Link to="/register" className="btn btn-warning">Đăng Ký</Link>
+          <Link to="/login" className="btn btn-outline-light me-2">
+            Đăng Nhập
+          </Link>
+          <Link to="/register" className="btn btn-warning">
+            Đăng Ký
+          </Link>
         </div>
       ) : (
         /* ✅ Nếu đã đăng nhập */
@@ -93,16 +113,28 @@ function Navbar() {
           {dropdownOpen && (
             <div className="avatar-dropdown shadow">
               <p className="avatar-name">👋 {user.fullName || "Người dùng"}</p>
-              <button className="dropdown-item" onClick={() => navigate("/profile")}>
+              <button
+                className="dropdown-item"
+                onClick={() => navigate("/profile")}
+              >
                 ✏️ Sửa hồ sơ
               </button>
-              <button className="dropdown-item" onClick={() => navigate("/wallet")}>
+              <button
+                className="dropdown-item"
+                onClick={() => navigate("/wallet")}
+              >
                 💰 Ví Recloop
-                        </button>
-                            <button className="dropdown-item" onClick={() => navigate("/messenger")}>
+              </button>
+              <button
+                className="dropdown-item"
+                onClick={() => navigate("/messenger")}
+              >
                 💬Tin nhắn
-                        </button>
-              <button className="dropdown-item text-danger" onClick={handleLogout}>
+              </button>
+              <button
+                className="dropdown-item text-danger"
+                onClick={handleLogout}
+              >
                 🚪 Đăng xuất
               </button>
             </div>
