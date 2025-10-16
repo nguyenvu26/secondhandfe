@@ -93,7 +93,7 @@ export default function ChatPopup({
 
       connection.on("ReceiveMessage", (message) => {
         // ✅ Nếu là tin của người bán → mới hiển thị
-        if (message.senderId == sellerId) {
+        if (message.senderId === sellerId) {
           setMessages((prev) => {
             const isDuplicate = prev.some(
               (m) =>
@@ -120,6 +120,7 @@ export default function ChatPopup({
     return () => {
       if (connectionRef.current) connectionRef.current.stop();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sellerId]);
 
   // === Render UI ===
@@ -145,9 +146,10 @@ export default function ChatPopup({
         ) : (
           messages.map((m, i) => {
             // ✅ chuẩn logic: tin người bán → trái, mình → phải
-            const isMine = m.senderId === "me" || m.senderId != sellerId;
+            const isMine = m.senderId === "me" || m.senderId !== sellerId;
             const avatarUrl = isMine
-              ? localStorage.getItem("userAvatar") || "https://via.placeholder.com/40"
+              ? localStorage.getItem("userAvatar") ||
+                "https://via.placeholder.com/40"
               : sellerAvatar || "https://via.placeholder.com/40";
 
             return (
@@ -155,7 +157,9 @@ export default function ChatPopup({
                 key={m.id || i}
                 className={`chat-message ${isMine ? "sent" : "received"}`}
               >
-                {!isMine && <img src={avatarUrl} alt="seller" className="chat-avatar" />}
+                {!isMine && (
+                  <img src={avatarUrl} alt="seller" className="chat-avatar" />
+                )}
 
                 <div className={`message-bubble ${isMine ? "mine" : "theirs"}`}>
                   <div className="message-text">{m.content}</div>
@@ -166,7 +170,6 @@ export default function ChatPopup({
                     })}
                   </div>
                 </div>
-
               </div>
             );
           })
