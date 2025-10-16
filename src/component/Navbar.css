@@ -1,0 +1,178 @@
+/* =========================================================
+   🌟 NAVBAR CHÍNH - RECLLOOP MART
+   ========================================================= */
+
+/* Logo */
+.navbar-brand strong {
+  font-size: 1.3rem;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+/* Link cơ bản */
+.nav-link {
+  color: #e5e5e5 !important;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: #ffc107 !important;
+  transition: 0.3s;
+}
+
+/* =========================================================
+   🌙 DROPDOWN DỊCH VỤ
+   ========================================================= */
+
+.service-dropdown {
+  position: relative;
+}
+
+.service-dropdown .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #1c1c1c;
+  border: none;
+  border-radius: 10px;
+  min-width: 230px;
+  padding: 8px 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+  z-index: 10;
+}
+
+.service-dropdown:hover .dropdown-menu {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mục trong dropdown */
+.custom-dropdown .dropdown-item {
+  color: #f1f1f1;
+  padding: 10px 20px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.custom-dropdown .dropdown-item:hover {
+  background: #ffc107;
+  color: #111;
+  border-radius: 8px;
+  transform: translateX(5px);
+}
+
+/* Hiệu ứng icon trong dropdown */
+.custom-dropdown .dropdown-item::before {
+  content: "•";
+  color: transparent;
+  margin-right: 8px;
+  transition: 0.2s;
+}
+
+.custom-dropdown .dropdown-item:hover::before {
+  color: #111;
+}
+
+/* =========================================================
+   🟡 NÚT LOGIN / REGISTER
+   ========================================================= */
+
+.btn-warning {
+  font-weight: 600;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.btn-warning:hover {
+  background: #ffcf33;
+  color: #111;
+}
+
+.btn-outline-light {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.btn-outline-light:hover {
+  background: #f1f1f1;
+  color: #111;
+}
+
+/* =========================================================
+   🧑 AVATAR DROPDOWN (SAU KHI LOGIN)
+   ========================================================= */
+
+.avatar-container {
+  position: relative;
+  cursor: pointer;
+}
+
+.avatar-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffc107;
+  transition: transform 0.2s ease;
+}
+
+.avatar-img:hover {
+  transform: scale(1.05);
+}
+
+.avatar-dropdown {
+  position: absolute;
+  right: 0;
+  top: 55px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 0;
+  width: 220px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.avatar-dropdown .dropdown-item {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.avatar-dropdown .dropdown-item:hover {
+  background: #f1f1f1;
+}
+
+.avatar-dropdown .text-danger {
+  color: #dc3545;
+}
+
+.avatar-name {
+  font-size: 0.9rem;
+  padding: 0 16px;
+  color: #555;
+  margin-bottom: 4px;
+}
+.navbar-logo {
+  width: 42px;                /* ✅ kích thước gọn như avatar */
+  height: 42px;
+  border-radius: 50%;         /* ✅ bo tròn */
+  object-fit: cover;          /* ✅ tránh méo hình */
+  margin-right: 10px;
+  border: 2px solid #ffc107;  /* ✅ viền vàng nhẹ cho đẹp */
+  background-color: #fff;     /* ✅ tránh dính nền đen */
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.25);
+}

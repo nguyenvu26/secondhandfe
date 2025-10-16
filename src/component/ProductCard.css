@@ -1,0 +1,117 @@
+.product-card-animated {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.product-card-animated:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Ảnh */
+.image-wrapper {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card-animated:hover .product-img {
+  transform: scale(1.08);
+  filter: brightness(0.8);
+}
+
+/* Overlay hiệu ứng mờ */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.overlay.show {
+  opacity: 1;
+}
+
+/* Nhóm icon */
+.icon-group {
+  display: flex;
+  gap: 16px;
+}
+
+.icon-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  font-size: 18px;
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: #111;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+/* Thông tin sản phẩm */
+.product-info {
+  text-align: center;
+  padding: 16px;
+}
+
+.product-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.product-location {
+  font-size: 0.9rem;
+}
+
+.product-price {
+  font-size: 1.1rem !important;
+  font-weight: bold;
+  color: #0066ff;
+  margin-bottom: 0;
+}
+
+/* Nút Add to Cart */
+.add-cart-btn {
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  padding: 10px 26px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.add-cart-btn.show {
+  bottom: 15px;
+  opacity: 1;
+}

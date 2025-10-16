@@ -1,0 +1,52 @@
+.addwallet-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+  background: #f8f9fa;
+}
+
+.addwallet-card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 400px;
+}
+
+.addwallet-card h2 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.addwallet-card p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.addwallet-card input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  outline: none;
+}
+
+.addwallet-card button {
+  width: 100%;
+  background: #00bfa5;
+  color: white;
+  font-weight: bold;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.addwallet-card button:hover {
+  background: #00997e;
+}

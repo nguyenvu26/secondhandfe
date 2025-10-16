@@ -1,0 +1,243 @@
+.messenger-container {
+  display: flex;
+  height: 85vh;
+  background: #f8f9fa;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
+  width: 90%;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  width: 28%;
+  background: #fff;
+  border-right: 1px solid #e0e0e0;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.contact-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* --- Contact item --- */
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.contact-item:hover {
+  background: #f2f6ff;
+  transform: translateX(2px);
+}
+
+.contact-item.active {
+  background: #e6f0ff;
+  border-left: 4px solid #007bff;
+}
+
+/* --- Avatar trong sidebar --- */
+.contact-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  border: 2px solid transparent;
+  transition: border 0.2s ease;
+}
+
+.contact-item.active .contact-avatar {
+  border-color: #007bff;
+}
+
+.contact-info .name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+
+.empty-text {
+  text-align: center;
+  color: #777;
+  margin-top: 40px;
+  font-style: italic;
+}
+
+/* === CHAT AREA === */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+}
+
+/* --- Header --- */
+.chat-header {
+  background: #007bff;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.chat-header .header-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+  flex-shrink: 0;
+}
+
+/* --- Messages area --- */
+.chat-messages {
+  flex: 1;
+  padding: 15px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+
+.message {
+  display: flex;
+}
+
+.message.mine {
+  justify-content: flex-end;
+}
+
+.message.theirs {
+  justify-content: flex-start;
+}
+
+/* --- Bubble --- */
+.bubble {
+  max-width: 65%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: #e6f0ff;
+  position: relative;
+  word-wrap: break-word;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.message.mine .bubble {
+  background: #007bff;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.message.theirs .bubble {
+  background: #e9ecef;
+  color: #222;
+  border-bottom-left-radius: 4px;
+}
+
+.bubble .time {
+  display: block;
+  text-align: right;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 3px;
+}
+
+.message.theirs .bubble .time {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* --- Input --- */
+.chat-input {
+  border-top: 1px solid #ddd;
+  padding: 10px 12px;
+  display: flex;
+  gap: 10px;
+  background: white;
+  align-items: center;
+}
+
+.chat-input input {
+  flex: 1;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.chat-input input:focus {
+  border-color: #007bff;
+}
+
+.chat-input button {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+
+.chat-input button:hover {
+  background: #005fcc;
+}
+
+/* --- Empty state --- */
+.empty-chat {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.loading-text {
+  text-align: center;
+  color: #555;
+  font-style: italic;
+}
+
+/* --- Scrollbar style --- */
+.contact-list::-webkit-scrollbar,
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.contact-list::-webkit-scrollbar-thumb,
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+.contact-list::-webkit-scrollbar-thumb:hover,
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}

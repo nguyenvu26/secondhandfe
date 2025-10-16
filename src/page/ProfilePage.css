@@ -1,0 +1,290 @@
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 85vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 20px;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* === Profile Card === */
+.profile-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.profile-card:hover {
+  transform: translateY(-2px);
+}
+
+/* === Avatar (tách biệt với navbar) === */
+.avatar-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #e9ecef;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease-in-out;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.05);
+}
+
+.avatar-overlay {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  background: #007bff;
+  color: #fff;
+  border-radius: 50%;
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+/* === Info Box === */
+.info-box {
+  text-align: left;
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  border-left: 4px solid #007bff;
+  color: #495057;
+}
+
+/* === Buttons === */
+.edit-btn,
+.change-pass-btn {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all 0.2s;
+}
+
+.edit-btn {
+  background: #fd7e14;
+}
+.edit-btn:hover {
+  background: #e8680a;
+}
+
+.change-pass-btn {
+  background: #20c997;
+}
+.change-pass-btn:hover {
+  background: #17a2b8;
+}
+
+/* === Edit Form === */
+.edit-form label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+.edit-form input,
+.edit-form select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* === Modal === */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px;
+  color: #495057;
+}
+/* === Modal Đổi Mật Khẩu (Phiên bản đẹp, hiện đại) === */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(2px);
+}
+
+.modal-box {
+  background: #ffffff;
+  padding: 35px 40px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 430px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeIn 0.35s ease-out;
+  border-top: 5px solid #007bff;
+}
+
+.modal-box h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 25px;
+}
+
+.modal-box h3::before {
+  content: "🔒";
+  font-size: 1.5rem;
+}
+
+.modal-box label {
+  display: block;
+  text-align: left;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  margin-bottom: 18px;
+  background: #f9fafb;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out;
+  box-sizing: border-box;
+}
+
+.modal-box input:focus {
+  border-color: #007bff;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+  outline: none;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 12px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 12px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.modal-buttons .save-btn {
+  background: #28a745;
+  color: #fff;
+  box-shadow: 0 3px 6px rgba(40, 167, 69, 0.2);
+}
+
+.modal-buttons .save-btn:hover {
+  background: #218838;
+  transform: translateY(-1px);
+}
+
+.modal-buttons .cancel-btn {
+  background: #dc3545;
+  color: #fff;
+  box-shadow: 0 3px 6px rgba(220, 53, 69, 0.2);
+}
+
+.modal-buttons .cancel-btn:hover {
+  background: #c82333;
+  transform: translateY(-1px);
+}
+
+/* Hiệu ứng xuất hiện */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .modal-box {
+    padding: 25px 25px;
+    margin: 10px;
+  }
+  .modal-buttons {
+    flex-direction: column;
+  }
+}
